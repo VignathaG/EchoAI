@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoAI - Voice Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="unit">
+
+        <!-- Nameplate -->
+        <header class="nameplate">
+            <div class="screw tl"></div>
+            <div class="screw tr"></div>
+            <div class="brand">
+                <span class="brand-mark">◉</span>
+                <h1>ECHO<span>AI</span></h1>
+            </div>
+            <p class="tagline">MODEL 3 &nbsp;·&nbsp; VOICE TRANSCRIPTION &amp; SYNTHESIS UNIT</p>
+            <div class="power-row">
+                <span class="power-led on"></span>
+                <span class="power-label">AZURE AI SPEECH — ONLINE</span>
+            </div>
+        </header>
+
+        <!-- INPUT MODULE : Speech to Text -->
+        <section class="module">
+            <div class="screw tl"></div>
+            <div class="screw tr"></div>
+            <div class="screw bl"></div>
+            <div class="screw br"></div>
+
+            <div class="module-header">
+                <span class="module-tag">CH.01 — INPUT</span>
+                <h2>Speech <span class="arrow">→</span> Text</h2>
+            </div>
+
+            <div class="deck">
+                <div class="reel-window">
+                    <div class="reel" id="micDot">
+                        <div class="reel-hub"></div>
+                    </div>
+                    <div class="reel" id="reel2">
+                        <div class="reel-hub"></div>
+                    </div>
+                </div>
+
+                <div class="transport">
+                    <button id="startBtn" class="key key-rec">
+                        <span class="key-dot"></span> REC
+                    </button>
+                    <button id="stopBtn" class="key key-stop" disabled>■ STOP</button>
+                </div>
+            </div>
+
+            <div class="readout-label">TRANSCRIPT READOUT</div>
+            <div id="transcript" class="readout">AWAITING INPUT_</div>
+        </section>
+
+        <!-- OUTPUT MODULE : Text to Speech -->
+        <section class="module">
+            <div class="screw tl"></div>
+            <div class="screw tr"></div>
+            <div class="screw bl"></div>
+            <div class="screw br"></div>
+
+            <div class="module-header">
+                <span class="module-tag">CH.02 — OUTPUT</span>
+                <h2>Text <span class="arrow">→</span> Speech</h2>
+            </div>
+
+            <label class="field-label" for="voiceSelect">VOICE SELECT</label>
+            <div class="dial-wrap">
+                <select id="voiceSelect" class="voice-select">
+                    <optgroup label="United States">
+                        <option value="en-US-AriaNeural">Aria — US, Female</option>
+                        <option value="en-US-GuyNeural">Guy — US, Male</option>
+                    </optgroup>
+                    <optgroup label="United Kingdom">
+                        <option value="en-GB-SoniaNeural">Sonia — UK, Female</option>
+                        <option value="en-GB-RyanNeural">Ryan — UK, Male</option>
+                    </optgroup>
+                    <optgroup label="Australia">
+                        <option value="en-AU-NatashaNeural">Natasha — AU, Female</option>
+                        <option value="en-AU-WilliamNeural">William — AU, Male</option>
+                    </optgroup>
+                    <optgroup label="India">
+                        <option value="en-IN-NeerjaNeural">Neerja — IN, Female</option>
+                        <option value="en-IN-PrabhatNeural">Prabhat — IN, Male</option>
+                    </optgroup>
+                    <optgroup label="Ireland">
+                        <option value="en-IE-EmilyNeural">Emily — IE, Female</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <textarea id="ttsInput" class="input-slot" placeholder="Type the line you want spoken..."></textarea>
+
+            <div class="transport">
+                <button id="speakBtn" class="key key-play">▶ SPEAK</button>
+                <div class="vu" id="eq" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="foot-note">SERIAL NO. 001 &nbsp;·&nbsp; BUILT ON NODE.JS + EXPRESS &nbsp;·&nbsp; POWERED BY AZURE AI SPEECH</footer>
+    </div>
+
+    <script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script>
+    <script src="app.js"></script>
+</body>
+</html>
